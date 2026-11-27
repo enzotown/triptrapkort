@@ -1,0 +1,14 @@
+{
+  "name": "Trip Trap Kort — para ihop lika många",
+  "short_name": "Trip Trap Kort",
+  "description": "Para ihop djuret med kortet som har lika många prickar. Spel för barn 4–7 år.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#dff1e6",
+  "theme_color": "#dff1e6",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
