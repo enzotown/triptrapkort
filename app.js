@@ -58,6 +58,11 @@ const G = {
   t: 0, last: 0
 };
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 /* ---------------- små hjälpmedel ---------------- */
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 function rr(x, y, w, h, r) {
@@ -261,6 +266,7 @@ function slumpa(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.flo
 
 function nyRunda(nr) {
   G.round = nr;
+  if (G.screen === 'spel') { skolStart(); skolNiva(nr + 1); }
   G.cards = []; G.keep = []; G.sel = null; G.drag = null; G.fly = [];
   G.sparks = []; G.confetti = []; G.hint = []; G.hintT = 0; G.hintSaid = false;
   G.wrongT = 0; G.goodT = 0; G.idle = 0;
@@ -618,6 +624,7 @@ function update(dt) {
 function kollRunda() {
   if (G.pairsLeft > 0) return;
   G.stars = Math.min(3, G.round + 1);
+  skolKlar(G.keep.length / (G.keep.length + G.pairsLeft) * 100);
   sfx.star();
   if (G.round >= RUNDOR.length - 1) {
     G.screen = 'klar'; G.total = Math.max(G.total, G.stars);
