@@ -144,8 +144,8 @@ function drawDjur(kind, cx, cy, s) {
     el(17 * u, -33 * u, 2.6 * u, 10 * u, '#efb9b2', 0.16);
     ci(-34 * u, 16 * u, 9 * u, '#f4efe6');
     ci(20 * u, -18 * u, 3.2 * u, COL.ink);
-    ci(30 * u, -8 * u, 3 * u, '#d9657a');
-    el(-6 * u, 34 * u, 12 * u, 6 * u, '#b8a891');
+    ci(25 * u, -11 * u, 3 * u, '#d9657a');
+    el(-6 * u, 30 * u, 12 * u, 6 * u, '#b8a891');
   } else if (kind === 'fagel') {
     el(0, 6 * u, 26 * u, 20 * u, '#5b8fd6');
     el(6 * u, -20 * u, 15 * u, 14 * u, '#6d9de0');
@@ -163,7 +163,7 @@ function drawDjur(kind, cx, cy, s) {
     el(16 * u, -14 * u, 16 * u, 15 * u, '#ea9248');
     tri([6 * u, -26 * u], [12 * u, -46 * u], [22 * u, -26 * u], '#d97b32');
     tri([24 * u, -26 * u], [32 * u, -44 * u], [36 * u, -22 * u], '#d97b32');
-    tri([30 * u, -12 * u], [46 * u, -6 * u], [30 * u, 2 * u], '#f6efe4');
+    tri([26 * u, -14 * u], [46 * u, -6 * u], [26 * u, 2 * u], '#f2c79c');
     ci(20 * u, -16 * u, 3.2 * u, COL.ink);
     ci(44 * u, -5 * u, 3 * u, '#3a2a1a');
     el(-6 * u, 26 * u, 9 * u, 6 * u, '#c9762f');
@@ -178,28 +178,32 @@ function drawDjur(kind, cx, cy, s) {
     el(-30 * u, 26 * u, 11 * u, 7 * u, '#65a84c');
     el(30 * u, 26 * u, 11 * u, 7 * u, '#65a84c');
   } else if (kind === 'mus') {
-    el(4 * u, 10 * u, 22 * u, 16 * u, '#b6aea2');
-    ci(-12 * u, -12 * u, 13 * u, '#cfc6b8');
-    ci(-12 * u, -12 * u, 7 * u, '#efb9b2');
-    ci(20 * u, -10 * u, 9 * u, '#cfc6b8');
-    tri([32 * u, 4 * u], [56 * u, 8 * u], [32 * u, 12 * u], '#a89f92');
-    ci(26 * u, -12 * u, 3 * u, COL.ink);
-    ci(34 * u, -2 * u, 2.6 * u, '#d9657a');
-    ctx.beginPath(); ctx.moveTo(-16 * u, 16 * u); ctx.quadraticCurveTo(-46 * u, 18 * u, -44 * u, -8 * u);
+    // a mouse from the side: round body, head with a pointed snout, a big round ear, a long tail
+    el(0, 10 * u, 24 * u, 17 * u, '#b6aea2');
+    ci(20 * u, -4 * u, 13 * u, '#c2b9ac');
+    tri([28 * u, -12 * u], [48 * u, 0], [28 * u, 6 * u], '#c2b9ac');
+    ci(12 * u, -18 * u, 10 * u, '#cfc6b8');
+    ci(12 * u, -18 * u, 5.5 * u, '#efb9b2');
+    ci(26 * u, -7 * u, 3 * u, COL.ink);
+    ci(48 * u, 0, 3.2 * u, '#d9657a');
+    ctx.beginPath(); ctx.moveTo(-22 * u, 16 * u); ctx.quadraticCurveTo(-48 * u, 20 * u, -44 * u, -8 * u);
     ctx.strokeStyle = '#a89f92'; ctx.lineWidth = 3.4 * u; ctx.lineCap = 'round'; ctx.stroke();
   } else {  // igelkott
-    ctx.beginPath(); ctx.arc(4 * u, 8 * u, 26 * u, Math.PI, 0); ctx.closePath();
+    // a hedgehog: a spiky back over a round body, a pointed face with a black nose, small feet
+    el(4 * u, 14 * u, 27 * u, 15 * u, '#c9a983');
+    ctx.beginPath(); ctx.arc(4 * u, 12 * u, 26 * u, Math.PI, 0); ctx.closePath();
     ctx.fillStyle = '#8a6a4a'; ctx.fill();
     for (let i = 0; i < 7; i++) {
       const a = Math.PI + (i + 0.5) * Math.PI / 7;
       const x = 4 * u + Math.cos(a) * 24 * u, y = 8 * u + Math.sin(a) * 24 * u;
       tri([x, y], [x - 7 * u, y - 4 * u], [x + 5 * u, y - 6 * u], '#6b5236');
     }
-    el(-22 * u, 6 * u, 12 * u, 11 * u, '#e2c9a6');
-    ci(-30 * u, 4 * u, 3 * u, '#3a2a1a');
-    ci(-20 * u, -1 * u, 3 * u, COL.ink);
-    el(-6 * u, 33 * u, 7 * u, 5 * u, '#8a6a4a');
-    el(12 * u, 33 * u, 7 * u, 5 * u, '#8a6a4a');
+    el(-6 * u, 28 * u, 7 * u, 5 * u, '#6b5236');
+    el(14 * u, 28 * u, 7 * u, 5 * u, '#6b5236');
+    el(-20 * u, 12 * u, 13 * u, 11 * u, '#e2c9a6');
+    tri([-26 * u, 4 * u], [-42 * u, 14 * u], [-24 * u, 20 * u], '#e2c9a6');
+    ci(-42 * u, 14 * u, 3.4 * u, '#3a2a1a');
+    ci(-22 * u, 8 * u, 3 * u, COL.ink);
   }
   ctx.restore();
 }
