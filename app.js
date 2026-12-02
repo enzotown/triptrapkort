@@ -395,7 +395,14 @@ function drawKorg() {
 }
 
 function drawStjarnor() {
-  const r = clamp(L.band * 0.16, 11, 24), gap = r * 2.5, x0 = Math.max(24, W * 0.07), y = L.band * 0.42;
+  let r = clamp(L.band * 0.16, 11, 24), gap = r * 2.5, x0 = Math.max(24, W * 0.07), y = L.band * 0.42;
+  // Kottens hörn (80 × 80 uppe till vänster) ska vara tomt: stjärnorna till höger om det,
+  // eller under det när korgen tar platsen till höger
+  if (x0 - r < 84 && y - r < 84) {
+    const korgV = L.bx - L.bw / 2 - 6;
+    if (84 + r + 2 * gap + r <= korgV) x0 = 84 + r;
+    else { r = Math.min(r, (korgV - x0) / 6); gap = r * 2.5; y = 84 + r; }
+  }
   for (let i = 0; i < 3; i++) {
     star(x0 + i * gap, y, r, G.stars > i ? COL.star : 'rgba(74,63,57,.12)', G.stars > i ? COL.starDark : 'rgba(74,63,57,.18)');
   }
